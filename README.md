@@ -19,7 +19,7 @@ We highly appreciate you sending us a postcard from your hometown, mentioning wh
 Requires Go 1.27 or newer and Laravel Go `go.laravel.com v0.1.0`.
 
 ```sh
-go get github.com/spatie/laravel-og-image-go@v0.1.0
+go get github.com/spatie/laravel-og-image-go@v0.1.1
 ```
 
 Install the package explicitly in `bootstrap/app.go`:
@@ -52,6 +52,8 @@ The default driver uses [Browsershot Go](https://github.com/spatie/browsershot-g
 The web middleware injects `og:image`, `twitter:image`, and `twitter:card` tags into the page's `<head>`. The image is generated on its first request at 1200×630 CSS pixels with 2× scale. Later requests serve the stored file. Append `?ogimage` to preview a page's image.
 
 Configure dimensions, format, quality, storage, fallbacks, screenshot options, URL resolution and action replacements through `ogimage.New(func(c *ogimage.Config) { ... })`. Use `ogimage.From(ctx).GenerateForURL(ctx, pageURL)` or `laravel og-image:generate <urls>` to pre-generate trusted page URLs. Use `laravel og-image:clear` to remove generated images.
+
+The default URL resolver uses the configured application origin, preserves escaped path segments such as `%2F`, and drops query parameters. Supply `Config.ResolveURL` when image content depends on the query string.
 
 See the [documentation](https://spatie.be/docs/laravel-og-image-go/v1/introduction).
 

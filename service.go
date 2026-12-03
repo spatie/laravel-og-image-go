@@ -92,8 +92,11 @@ func (s *Service) resolveURL(r *web.Request) (string, error) {
 		return u, httpURL(u)
 	}
 	base, _ := url.Parse(s.config.BaseURL)
-	base.Path = strings.TrimRight(base.Path, "/") + r.URL.Path
+	path := strings.TrimRight(base.EscapedPath(), "/") + r.URL.EscapedPath()
+	base.Path, _ = url.PathUnescape(path)
+	base.RawPath = path
 	base.RawQuery, base.Fragment = "", ""
+	base.ForceQuery = false
 	return base.String(), nil
 }
 

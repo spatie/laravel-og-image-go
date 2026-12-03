@@ -136,6 +136,22 @@ func TestReplaceableActionsAndURLResolver(t *testing.T) {
 	client.Get("/og-image/" + strings.Repeat("a", 32) + ".png").AssertStatus(202).AssertSee("replacement")
 }
 
+func TestPageURLPreservesEscapedPath(t *testing.T) {
+	client := newApp(t, func(c *ogimage.Config) { c.BaseURL = "https://example.test/app%20root" },
+		laraveltest.OptionFunc(func(_ testing.TB, options *laravel.Options) {
+			options.Routes.Web = func(route *routing.Router, _ *config.Config) {
+				route.Get("/escaped/{slug}", func(r *web.Request) *web.Response {
+					return web.HTML(`<html><head></head><body><template data-og-image>Escaped</template></body></html>`)
+				})
+			}
+		}))
+	client.Get("/escaped/one%2Ftwo?tracking=ignored").AssertOK().AssertSee("og:image")
+	metadata, ok, err := ogimage.From(client.Context()).Metadata(client.Context(), ogimage.Hash("Escaped", ogimage.Options{}))
+	if err != nil || !ok || metadata.URL != "https://example.test/app%20root/escaped/one%2Ftwo" {
+		t.Fatalf("metadata = %+v, found = %v, error = %v", metadata, ok, err)
+	}
+}
+
 func TestGenerationLockFailuresAndCancellation(t *testing.T) {
 	var calls atomic.Int32
 	broken := errors.New("browser failed")

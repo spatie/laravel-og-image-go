@@ -2,6 +2,10 @@
 
 All notable changes will be documented here.
 
+## v0.1.1
+
+- Preserve escaped path segments in page URLs, including encoded slashes and application base paths.
+
 ## v0.1.0
 
 - Port HTML templates, lazy image generation, previews, fallbacks, direct URLs, storage, cache locks and console commands from Spatie's PHP OG Image package.

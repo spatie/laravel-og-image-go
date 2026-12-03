@@ -6,7 +6,7 @@ weight: 3
 You can install the package with Go modules:
 
 ```sh
-go get github.com/spatie/laravel-og-image-go@v0.1.0
+go get github.com/spatie/laravel-og-image-go@v0.1.1
 ```
 
 Register it explicitly in `bootstrap/app.go`:
