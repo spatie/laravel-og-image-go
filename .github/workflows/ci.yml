@@ -18,17 +18,10 @@ jobs:
         with:
           go-version: '1.27.x'
           cache: false
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-node@v7
         with:
-          python-version: '3.11'
-      - name: Test template configuration
-        if: hashFiles('configure.py') != ''
-        run: python -m unittest discover -s tests -v
-      - name: Configure sample
-        if: hashFiles('configure.py') != ''
-        run: |
-          python configure.py --repository sample-go --package-name sample --description "A Go package by Spatie"
-          go mod tidy
+          node-version: '24'
+      - run: npm install --no-save puppeteer@25
       - name: Verify module files
         shell: bash
         run: |
@@ -38,4 +31,6 @@ jobs:
         shell: bash
         run: test -z "$(gofmt -l .)"
       - run: go vet ./...
-      - run: go test -race -cover ./...
+      - run: go test -race -count=1 -cover ./...
+        env:
+          OG_IMAGE_INTEGRATION: '1'

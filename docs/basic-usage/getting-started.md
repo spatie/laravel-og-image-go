@@ -1,0 +1,74 @@
+---
+title: Getting started
+weight: 2
+---
+
+## The template
+
+Place an inert OG image template anywhere in your page view:
+
+```html
+<template data-og-image>
+    <div class="w-full h-full bg-blue-900 text-white flex items-center justify-center">
+        <h1 class="text-6xl font-bold">{{.Title}}</h1>
+    </div>
+</template>
+```
+
+Use Laravel Go's regular `web.View` to render the page. The middleware hashes the rendered template content, remembers the current page URL and injects these tags into `<head>`:
+
+```html
+<meta property="og:image" content="https://yourapp.com/og-image/5d41402abc4b2a76b9719d911017c592.jpeg">
+<meta name="twitter:image" content="https://yourapp.com/og-image/5d41402abc4b2a76b9719d911017c592.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+```
+
+The image URL contains a hash of your HTML content. When that content changes, the hash changes. The first image request generates the screenshot. Later requests serve the stored image.
+
+## Migrating from manual meta tags
+
+Remove existing `og:image`, `twitter:image`, and `twitter:card` tags. The package handles these automatically. Keep your other Open Graph tags, including `og:title`, `og:description`, and `og:type`.
+
+## Using a view
+
+Use a Go template partial inside the inert template:
+
+```html
+<template data-og-image>{{template "og-card" .}}</template>
+```
+
+You can also render a namespaced or application view with `view.Render(r, "og-image.post", data)`, wrap the result with `ogimage.HTML(string(rendered))`, and pass the returned `template.HTML` to your page data. Rendered content is not compiled a second time, so literal `{{ }}` in user content stays literal.
+
+## Using an existing image URL
+
+If you already have an OG image, reference it directly:
+
+```html
+<template data-og-image data-og-url="https://yourapp.com/images/custom.png"></template>
+```
+
+The package skips screenshot generation and metadata caching. `ogimage.ImageURL(url)` produces the same markup from Go and validates the URL. Direct URLs must use HTTP or HTTPS without embedded credentials.
+
+## Specifying the image format
+
+The default format is JPEG. Override it per template:
+
+```html
+<template data-og-image data-og-format="webp">
+    <h1>{{.Title}}</h1>
+</template>
+```
+
+Use `ogimage.HTML(content, ogimage.Options{Format: "webp"})` when building markup in Go. Pass only trusted, already-escaped HTML to `HTML`.
+
+## Previewing your OG image
+
+Append `?ogimage` to a page URL. This renders just the template content at the configured dimensions, using the page's full `<head>` with its CSS and fonts.
+
+## Design tips
+
+- Design for 1200×630 CSS pixels by default
+- Make the root element fill the viewport
+- Use flex or grid for layout
+- Keep text large enough to read as a thumbnail
+- Preview with `?ogimage` before sharing a page

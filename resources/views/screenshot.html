@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {{.Head}}
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { width: {{.Width}}px; height: {{.Height}}px; overflow: hidden; }
+    </style>
+</head>
+<body>{{.Content}}</body>
+</html>

@@ -1,6 +1,6 @@
 ---
 title: v1
-slogan: {{description_quoted}}
-githubUrl: https://github.com/{{owner}}/{{repository}}
+slogan: "Generate OG images for your Laravel Go app"
+githubUrl: https://github.com/spatie/laravel-og-image-go
 branch: main
 ---
