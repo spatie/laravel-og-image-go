@@ -5,6 +5,16 @@ weight: 1
 
 When you share a link on social media, platforms like Twitter, Facebook, and LinkedIn display a preview image. These are called Open Graph images. This package lets you define that image as HTML in your views and screenshots it to generate the image file.
 
+## The big picture
+
+There are three stages to understand:
+
+1. Your page renders a hidden HTML template, and the middleware injects meta tags into `<head>`
+2. A crawler fetches the image, and the package generates a screenshot
+3. Subsequent requests serve the image directly from disk
+
+Let's walk through each stage.
+
 ## Stage 1: Your page renders for the first time
 
 Your view renders a hidden `<template data-og-image>`. The web middleware hashes its exact inner HTML, stores the page URL in Laravel's cache, and adds `og:image`, `twitter:image`, and `twitter:card` tags to `<head>`.
@@ -25,6 +35,4 @@ Subsequent requests read the existing file without taking another screenshot. Co
 
 ## Performance
 
-The image endpoint has no web group middleware. Cache locks prevent simultaneous generation of the same page. Use a shared database or Redis cache across multiple processes. The in-memory cache coordinates only within one process and loses metadata on restart.
-
-Only successful buffered HTML responses are processed. JSON, redirects, file responses, streams, and encoded responses are left alone. Use complete HTML documents with closing `</head>` and `</body>` tags.
+The image route runs without web group middleware, so there are no sessions or CSRF checks. Images are served with cache headers, and content-hashed URLs work with page caching. Cache locks prevent simultaneous generation of the same page. Use a shared database or Redis cache across multiple processes.

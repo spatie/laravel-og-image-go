@@ -3,7 +3,9 @@ title: Pre-generating images
 weight: 6
 ---
 
-By default, images are generated lazily on the first crawler request. Pre-generate them to avoid that initial delay and control browser load when publishing many pages.
+By default, OG images are generated lazily on the first request from a crawler. This triggers a Chrome screenshot, which takes a few seconds. If many pages go live at once, multiple screenshots can put load on your server.
+
+To avoid this, you can pre-generate images ahead of time.
 
 ## Using the console command
 
@@ -21,10 +23,10 @@ func generatePreview(ctx context.Context) (string, error) {
 }
 ```
 
-Import `context` and `ogimage "github.com/spatie/laravel-og-image-go"`. This fetches the page, extracts its rendered OG template, captures the preview, and saves the image. It returns the disk's public URL or an error to the caller. Per-template formats and dimensions are honored. An optional final string argument overrides the format. Direct image URLs are returned without capture.
+Import `context` and `ogimage "github.com/spatie/laravel-og-image-go"`. This fetches the page, extracts its OG template, takes a screenshot, and saves it to disk. It returns the public image URL or an error.
 
 Only pass trusted application URLs. Page fetching and browser navigation can access private networks, so never expose this as an unrestricted URL-taking endpoint.
 
 ## Generating after publishing content
 
-Call `GenerateForURL` from your application's own Laravel Go job after publishing a post. A job should contain serializable data such as the post URL and call `ogimage.From(ctx)` inside `Handle(context.Context) error`. Register that job through Laravel's native registrar. The PHP package has no built-in model, job or profile to replace, and this port does not add one.
+A common pattern is to dispatch a queued job after saving content, so the image is ready before a crawler requests it. Call `GenerateForURL` inside your job's `Handle(context.Context) error` method and register the job with Laravel Go.

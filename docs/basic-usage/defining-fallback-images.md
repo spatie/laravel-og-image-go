@@ -5,6 +5,10 @@ weight: 4
 
 When a page has no OG template, no image meta tags are generated. Register a fallback to provide one automatically:
 
+## Registering a fallback
+
+In your package configuration, register a callback that receives the current request and returns the rendered card HTML:
+
 ```go
 c.Fallback = func(r *web.Request) (string, error) {
     rendered, err := view.Render(r, "og-image.fallback", map[string]any{
@@ -31,4 +35,4 @@ c.Fallback = func(r *web.Request) (string, error) {
 
 ## How it works
 
-The middleware calls the fallback only when no OG template exists. It inserts the rendered content in a hidden template before `</body>`, then uses the same hashing, preview and capture pipeline as an explicit template. Existing templates and direct image URLs are never replaced.
+When a page has no OG template and a fallback is registered, the middleware calls your callback and inserts its HTML in a hidden template. From that point on, it uses the same screenshot and caching process as an explicit template. Pages with their own template are never affected.

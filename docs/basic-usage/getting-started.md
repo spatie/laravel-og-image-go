@@ -15,7 +15,7 @@ Place an inert OG image template anywhere in your page view:
 </template>
 ```
 
-Use Laravel Go's regular `web.View` to render the page. The middleware hashes the rendered template content, remembers the current page URL and injects these tags into `<head>`:
+The template is natively invisible in browsers. The package middleware automatically injects the `og:image`, `twitter:image`, and `twitter:card` meta tags into `<head>`:
 
 ```html
 <meta property="og:image" content="https://yourapp.com/og-image/5d41402abc4b2a76b9719d911017c592.jpeg">
@@ -23,7 +23,9 @@ Use Laravel Go's regular `web.View` to render the page. The middleware hashes th
 <meta name="twitter:card" content="summary_large_image">
 ```
 
-The image URL contains a hash of your HTML content. When that content changes, the hash changes. The first image request generates the screenshot. Later requests serve the stored image.
+The image URL contains a hash of your HTML content. When the content changes, the hash changes, so crawlers pick up the new image automatically.
+
+When the image URL is first requested, the package generates the screenshot and serves it. The response includes `Cache-Control` headers so CDNs can cache it.
 
 ## Migrating from manual meta tags
 
@@ -37,7 +39,7 @@ Use a Go template partial inside the inert template:
 <template data-og-image>{{template "og-card" .}}</template>
 ```
 
-You can also render a namespaced or application view with `view.Render(r, "og-image.post", data)`, wrap the result with `ogimage.HTML(string(rendered))`, and pass the returned `template.HTML` to your page data. Rendered content is not compiled a second time, so literal `{{ }}` in user content stays literal.
+This is useful when you reuse the same layout across pages or want a complex template in its own file. You can also render an application view with `view.Render`, wrap the result with `ogimage.HTML`, and pass it to your page data.
 
 ## Using an existing image URL
 
@@ -47,7 +49,7 @@ If you already have an OG image, reference it directly:
 <template data-og-image data-og-url="https://yourapp.com/images/custom.png"></template>
 ```
 
-The package skips screenshot generation and metadata caching. `ogimage.ImageURL(url)` produces the same markup from Go and validates the URL. Direct URLs must use HTTP or HTTPS without embedded credentials.
+The package skips screenshot generation and injects the given URL in the image meta tags. This is useful when you prefer a hand-crafted image from your CMS. `ogimage.ImageURL(url)` produces the same markup from Go.
 
 ## Specifying the image format
 

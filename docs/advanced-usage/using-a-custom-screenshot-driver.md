@@ -3,7 +3,11 @@ title: Using a custom screenshot driver
 weight: 4
 ---
 
-By default, the package uses Browsershot Go. Cloudflare Browser Rendering is also supported. If neither fits your needs, implement the driver interface:
+By default, the package uses [Browsershot Go](https://github.com/spatie/browsershot-go) to take screenshots. You can also use Cloudflare Browser Rendering. If neither fits your needs, you can create your own screenshot driver.
+
+## Creating a driver
+
+A custom driver must implement this interface:
 
 ```go
 type Driver interface {
@@ -11,7 +15,7 @@ type Driver interface {
 }
 ```
 
-`Screenshot` contains the preview URL, width, height, format, quality, scale, wait condition, and delay after the package's configuration callback runs. Return encoded image bytes, not base64 or a filesystem path. Honor cancellation and support concurrent calls. The package owns storage and generation locking.
+`Screenshot` gives you the preview URL, dimensions, format, quality, scale, wait condition and delay. Return encoded image bytes or an error. Drivers must support concurrent calls and context cancellation.
 
 ## Registering the driver
 
@@ -21,4 +25,4 @@ ogimage.New(func(c *ogimage.Config) {
 })
 ```
 
-Use `ogimage.DriverFunc` to adapt a function. Drivers can retain their own extra options. Configure those before registration instead of mutating a shared driver during a request.
+You can also use `ogimage.DriverFunc` to adapt a function.

@@ -7,13 +7,13 @@ weight: 5
 
 Image URLs use an MD5 hash of the exact rendered template HTML. Explicit dimensions are included when present. Changing the HTML produces a new image URL. Old images remain until you [clear them](clearing-generated-images.md).
 
-The hash matches the PHP package. It is not a signature or an authorization token. Changes to global dimensions, quality, CSS, fonts or screenshot callbacks do not change the hash. Clear generated files after changing those settings.
+Changes to global dimensions, quality, CSS or fonts do not change the hash. Clear generated files after changing those settings.
 
 ## Configuring the disk
 
 Images use the `public` disk and `og-images` directory by default. Set `Config.Disk` and `Config.Path` to change them.
 
-## Serving with Cloudflare
+## Serving with Cloudflare (recommended)
 
 If your site is behind Cloudflare, image responses include `Cache-Control: public, max-age=86400` by default. Cloudflare can cache the image response or remote-disk redirect. Change `Config.MaxAge`, or set it to zero to send `no-store`.
 
@@ -27,8 +27,6 @@ S3 and Laravel Cloud disks return a 301 redirect to the disk's public URL rather
 
 ## Metadata and locks
 
-Use a persistent shared Laravel cache in production. Metadata maps hashes to page URLs and explicit dimensions. The first page URL for identical content wins, matching PHP behavior. Default URL resolution strips the query string.
+Use a persistent shared Laravel cache in production. Unlike PHP's forever cache, Laravel Go requires a positive metadata lifetime. `MetadataTTL` defaults to 30 days. Existing images remain usable after it expires, but a missing image requires a fresh page visit before regeneration.
 
-Laravel Go's cache API requires a positive lifetime, unlike PHP's forever cache. `MetadataTTL` defaults to 30 days. Existing image files remain usable after metadata expires, but missing files require a fresh page visit before regeneration. Increase the lifetime for infrequently visited pages.
-
-Locks are held for `LockTimeout`, defaulting to 60 seconds. Configure it longer than your maximum screenshot duration. A timeout or browser failure returns an error and leaves no stored image. Failed attempts release the lock for a later retry.
+`LockTimeout` defaults to 60 seconds. Set it longer than your maximum screenshot duration.

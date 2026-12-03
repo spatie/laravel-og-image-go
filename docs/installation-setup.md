@@ -46,7 +46,7 @@ ogimage.New(func(c *ogimage.Config) {
 })
 ```
 
-The callback runs after the shared screenshot options. It can set the Node binary, Puppeteer module path, browser arguments, readiness checks, timeout, runner, or image transform. Do not retain and reuse the mutable builder across captures. Only use `NoSandbox()` in an environment that provides the required isolation.
+The callback lets you customize the underlying Browsershot instance after the screenshot options are applied.
 
 ### Cloudflare
 
@@ -81,6 +81,4 @@ Pass configuration callbacks to `New`. They run after environment defaults and b
 | `MetadataTTL` | `OG_IMAGE_METADATA_TTL`, seconds | `30 * 24 * time.Hour` |
 | `LockTimeout` | `OG_IMAGE_LOCK_TIMEOUT`, seconds | `time.Minute` |
 
-Invalid environment values stop startup. Code callbacks cannot hide malformed typed environment values. Set `RemoteDisk` when a custom disk should redirect to its public URL. Laravel's S3 and Cloud disks are detected automatically.
-
-`Driver`, `ConfigureScreenshot`, `Fallback`, `ResolveURL`, and the three `Actions` callbacks are explicit customization points. Each application receives a new service, even when reusing a package registration across tests. Callbacks and custom drivers must support concurrent requests.
+Set `RemoteDisk` when a custom disk should redirect to its public URL. Laravel's S3 and Cloud disks are detected automatically.

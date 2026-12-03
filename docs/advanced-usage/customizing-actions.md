@@ -3,7 +3,7 @@ title: Customizing actions
 weight: 6
 ---
 
-The package uses action callbacks for its core operations. Replace them in `Config.Actions` to customize the behavior. Go callbacks replace PHP action inheritance.
+The package uses action callbacks for its core operations. You can replace any of them in `Config.Actions` to customize the behavior. Go callbacks replace PHP action classes.
 
 ## Available actions
 
@@ -30,5 +30,3 @@ c.Actions.Generate = func(r *web.Request, s *ogimage.Service, filename string) *
     return s.DefaultResponse(r, filename).WithHeader("X-Image-Source", "my-app")
 }
 ```
-
-Callbacks run concurrently and should not mutate shared configuration. Errors from generation preserve their original cause for `errors.Is` and `errors.As`.

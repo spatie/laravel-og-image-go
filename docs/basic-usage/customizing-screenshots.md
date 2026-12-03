@@ -3,11 +3,11 @@ title: Customizing screenshots
 weight: 3
 ---
 
-Customize screenshots in the callback passed to `ogimage.New`.
+You can customize how OG images are generated in the configuration callback passed to `ogimage.New`.
 
 ## Size
 
-Images default to 1200×630 CSS pixels at 2× scale, producing 2400×1260 pixels:
+By default, images are generated at 1200×630 CSS pixels with a device scale factor of 2, resulting in 2400×1260 pixel images. You can change the global default:
 
 ```go
 ogimage.New(func(c *ogimage.Config) {
@@ -24,27 +24,31 @@ Override both dimensions per template:
 </template>
 ```
 
-Per-template dimensions take priority and are included in the content hash. Both must be present and positive. Dimensions are limited to 8192 CSS pixels per side.
+Per-template dimensions take priority over the global configuration. The content hash includes these dimensions, so the same HTML at different sizes produces different images.
 
 ## Format
 
-Set `c.Format = "webp"` to change the default. Supported formats are `jpeg`, `jpg`, `png`, and `webp`. Templates may use `data-og-format` to override it.
+The default format is JPEG. Set `c.Format = "png"` or `c.Format = "webp"` to change it. Templates can override this with `data-og-format`.
 
 ## Quality
 
-Set `c.Quality = 80` for JPEG or WebP. Zero uses the driver's default quality. PNG ignores quality.
+You can set the image quality for JPEG and WebP with `c.Quality = 80`. Zero uses the screenshot driver's default quality.
 
 ## Disk
 
-Set `c.Disk = "s3"` and `c.Path = "og-images"` to change storage. The disk must exist in your Laravel configuration.
+By default, images are stored on the `public` disk in the `og-images` directory. Set `c.Disk = "s3"` and `c.Path = "og-images"` to change them.
+
+## Combining options
+
+Set multiple fields in the same configuration callback to combine these options.
 
 ## Cloudflare
 
 Set `c.Driver = ogimage.CloudflareDriver{APIToken: token, AccountID: account}`. See [installation and setup](../installation-setup.md).
 
-## Configuring the screenshot
+## Configuring the screenshot builder
 
-The callback runs after the URL, dimensions, format, quality, and default scale are resolved. It applies to the built-in and custom drivers:
+For control over the screenshot process, use `ConfigureScreenshot`. The callback receives the screenshot options after the URL, size, format and quality have been set:
 
 ```go
 c.ConfigureScreenshot = func(s *ogimage.Screenshot) {
@@ -54,4 +58,18 @@ c.ConfigureScreenshot = func(s *ogimage.Screenshot) {
 }
 ```
 
-`WaitUntil` supports `load`, `domcontentloaded`, `networkidle0`, and `networkidle2` with the default browser driver. Keep the format consistent with the requested filename. For browser-specific options such as Chrome's path, configure the Browsershot driver directly.
+This works with built-in and custom drivers. For browser-specific options such as Chrome's path, configure the Browsershot driver directly.
+
+## Common options
+
+### Scale
+
+Controls the device pixel ratio. The default is 2. Set it to 1 for smaller files.
+
+### WaitUntil
+
+Determines when the page is considered loaded. The default browser driver supports `load`, `domcontentloaded`, `networkidle0`, and `networkidle2`.
+
+### Delay
+
+Additional time to wait after the page loads. Use a Go duration, for example `300 * time.Millisecond`, when fonts or animations need more time.

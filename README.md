@@ -4,7 +4,7 @@
 [![Tests](https://img.shields.io/github/actions/workflow/status/spatie/laravel-og-image-go/ci.yml?branch=main&style=flat-square)](https://github.com/spatie/laravel-og-image-go/actions/workflows/ci.yml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/spatie/laravel-og-image-go.svg)](https://pkg.go.dev/github.com/spatie/laravel-og-image-go)
 
-Define Open Graph images as HTML in your Laravel Go views. The package generates screenshots, serves them through a dedicated route, and caches them on disk. Templates inherit your page's existing CSS, fonts and assets.
+This package makes it easy to generate Open Graph images for your Laravel Go application. Define your OG image HTML inline in your views, and the package automatically generates screenshot images, serves them via a dedicated route, and caches them on disk.
 
 ## Support us
 
@@ -51,9 +51,7 @@ The default driver uses [Browsershot Go](https://github.com/spatie/browsershot-g
 
 The web middleware injects `og:image`, `twitter:image`, and `twitter:card` tags into the page's `<head>`. The image is generated on its first request at 1200×630 CSS pixels with 2× scale. Later requests serve the stored file. Append `?ogimage` to preview a page's image.
 
-Configure dimensions, format, quality, storage, fallbacks, screenshot options, URL resolution and action replacements through `ogimage.New(func(c *ogimage.Config) { ... })`. Use `ogimage.From(ctx).GenerateForURL(ctx, pageURL)` or `laravel og-image:generate <urls>` to pre-generate trusted page URLs. Use `laravel og-image:clear` to remove generated images.
-
-The default URL resolver uses the configured application origin, preserves escaped path segments such as `%2F`, and drops query parameters. Supply `Config.ResolveURL` when image content depends on the query string.
+Because the OG image template lives on the actual page, it inherits your page's CSS, fonts and assets. No separate CSS configuration needed.
 
 See the [documentation](https://spatie.be/docs/laravel-og-image-go/v1/introduction).
 
