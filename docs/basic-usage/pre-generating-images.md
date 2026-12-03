@@ -16,10 +16,12 @@ The command continues after individual failures and exits unsuccessfully if any 
 ## Using GenerateForURL
 
 ```go
-imageURL, err := ogimage.From(ctx).GenerateForURL(ctx, "https://yourapp.com/blog/my-post")
+func generatePreview(ctx context.Context) (string, error) {
+    return ogimage.From(ctx).GenerateForURL(ctx, "https://yourapp.com/blog/my-post")
+}
 ```
 
-This fetches the page, extracts its rendered OG template, captures the preview, and saves the image. It returns the disk's public URL. Per-template formats and dimensions are honored. An optional final string argument overrides the format. Direct image URLs are returned without capture.
+Import `context` and `ogimage "github.com/spatie/laravel-og-image-go"`. This fetches the page, extracts its rendered OG template, captures the preview, and saves the image. It returns the disk's public URL or an error to the caller. Per-template formats and dimensions are honored. An optional final string argument overrides the format. Direct image URLs are returned without capture.
 
 Only pass trusted application URLs. Page fetching and browser navigation can access private networks, so never expose this as an unrestricted URL-taking endpoint.
 
