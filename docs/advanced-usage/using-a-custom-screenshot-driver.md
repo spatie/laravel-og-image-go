@@ -3,7 +3,7 @@ title: Using a custom screenshot driver
 weight: 4
 ---
 
-By default, the package uses [Browsershot Go](https://github.com/spatie/browsershot-go) to take screenshots. You can also use Cloudflare Browser Rendering. If neither fits your needs, you can create your own screenshot driver.
+By default, the package uses [Browsershot Go](https://github.com/spatie/browsershot-go) to take screenshots. You can also use Cloudflare Browser Rendering or [Takumi](using-takumi.md). If none fits your needs, you can create your own screenshot driver.
 
 ## Creating a driver
 

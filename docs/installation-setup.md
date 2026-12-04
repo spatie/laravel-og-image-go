@@ -6,7 +6,7 @@ weight: 3
 You can install the package with Go modules:
 
 ```sh
-go get github.com/spatie/laravel-og-image-go@v0.1.1
+go get github.com/spatie/laravel-og-image-go@v0.1.2
 ```
 
 Register it explicitly in `bootstrap/app.go`:
@@ -62,6 +62,18 @@ ogimage.New(func(c *ogimage.Config) {
 ```
 
 Store credentials in your deployment environment, not source code. The token must have permission to call Browser Rendering for the configured account.
+
+### Takumi
+
+If you don't want to install Chrome or use Cloudflare, you can use Takumi's native renderer:
+
+```go
+ogimage.New(func(c *ogimage.Config) {
+    c.Driver = ogimage.TakumiDriver{BinaryPath: "/usr/local/bin/takumi"}
+})
+```
+
+Install the Takumi CLI separately. It supports only part of CSS and does not run JavaScript or load network assets. See [using Takumi](advanced-usage/using-takumi.md) for installation, fonts, safe local assets and limitations.
 
 ## Configuring the package
 

@@ -19,7 +19,7 @@ We highly appreciate you sending us a postcard from your hometown, mentioning wh
 Requires Go 1.27 or newer and Laravel Go `go.laravel.com v0.1.0`.
 
 ```sh
-go get github.com/spatie/laravel-og-image-go@v0.1.1
+go get github.com/spatie/laravel-og-image-go@v0.1.2
 ```
 
 Install the package explicitly in `bootstrap/app.go`:
@@ -37,7 +37,7 @@ func Options() laravel.Options {
 }
 ```
 
-The default driver uses [Browsershot Go](https://github.com/spatie/browsershot-go) and requires Node.js, Puppeteer and Chrome/Chromium. You can use Cloudflare Browser Rendering or a custom driver instead.
+The default driver uses [Browsershot Go](https://github.com/spatie/browsershot-go) and requires Node.js, Puppeteer and Chrome/Chromium. You can use Cloudflare Browser Rendering, [Takumi](https://spatie.be/docs/laravel-og-image-go/v1/advanced-usage/using-takumi) or a custom driver instead.
 
 ## Usage
 
@@ -51,7 +51,7 @@ The default driver uses [Browsershot Go](https://github.com/spatie/browsershot-g
 
 The web middleware injects `og:image`, `twitter:image`, and `twitter:card` tags into the page's `<head>`. The image is generated on its first request at 1200×630 CSS pixels with 2× scale. Later requests serve the stored file. Append `?ogimage` to preview a page's image.
 
-Because the OG image template lives on the actual page, it inherits your page's CSS, fonts and assets. No separate CSS configuration needed.
+Because the OG image template lives on the actual page, the browser drivers inherit your page's CSS, fonts and assets. Takumi supports only part of CSS, does not run JavaScript and needs inline or explicitly supplied local assets.
 
 See the [documentation](https://spatie.be/docs/laravel-og-image-go/v1/introduction).
 

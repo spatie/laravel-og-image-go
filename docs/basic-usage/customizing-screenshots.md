@@ -58,7 +58,7 @@ c.ConfigureScreenshot = func(s *ogimage.Screenshot) {
 }
 ```
 
-This works with built-in and custom drivers. For browser-specific options such as Chrome's path, configure the Browsershot driver directly.
+These options are passed to built-in and custom drivers. Takumi supports scale but rejects browser wait conditions and delays. See [using Takumi](../advanced-usage/using-takumi.md). For browser-specific options such as Chrome's path, configure the Browsershot driver directly.
 
 ## Common options
 

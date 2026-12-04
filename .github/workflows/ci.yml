@@ -21,7 +21,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
-      - run: npm install --no-save puppeteer@25
+      - run: npm install --no-save puppeteer@25 @takumi-rs/cli@0.3.1
+      - name: Locate the native Takumi executable
+        run: node -e "require('fs').appendFileSync(process.env.GITHUB_ENV, 'TAKUMI_BINARY=' + require('path').resolve('node_modules/@takumi-rs/cli-' + process.platform + '-' + process.arch, process.platform === 'win32' ? 'takumi.exe' : 'takumi') + '\n')"
       - name: Verify module files
         shell: bash
         run: |
@@ -36,3 +38,4 @@ jobs:
       - run: go test -race -count=1 -cover ./...
         env:
           OG_IMAGE_INTEGRATION: '1'
+          OG_IMAGE_TAKUMI_INTEGRATION: '1'

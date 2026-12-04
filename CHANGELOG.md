@@ -2,6 +2,13 @@
 
 All notable changes will be documented here.
 
+## v0.1.2
+
+- Add an optional Takumi CLI driver without changing the default Browsershot driver.
+- Support dimensions, fractional scale, PNG, JPEG and WebP, trusted local fonts and explicitly allowed asset directories.
+- Reject preview redirects, network resources, unreadable assets and unsupported browser wait options. Limit preview size and capture duration.
+- Document Takumi setup, asset safety, partial CSS support and the absence of JavaScript.
+
 ## v0.1.1
 
 - Preserve escaped path segments in page URLs, including encoded slashes and application base paths.
