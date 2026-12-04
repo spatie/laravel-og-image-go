@@ -31,6 +31,18 @@ func TestBrowserGeneration(t *testing.T) {
 	if os.Getenv("OG_IMAGE_INTEGRATION") != "1" {
 		t.Skip("set OG_IMAGE_INTEGRATION=1 with Node, Puppeteer and Chrome installed")
 	}
+	testDriverGeneration(t, false)
+}
+
+func TestTakumiGeneration(t *testing.T) {
+	if os.Getenv("OG_IMAGE_TAKUMI_INTEGRATION") != "1" {
+		t.Skip("set OG_IMAGE_TAKUMI_INTEGRATION=1 with Takumi installed")
+	}
+	testDriverGeneration(t, true)
+}
+
+func testDriverGeneration(t *testing.T, takumi bool) {
+	t.Helper()
 	server := httptest.NewUnstartedServer(nil)
 	t.Cleanup(server.Close)
 	baseURL := "http://" + server.Listener.Addr().String()
@@ -57,10 +69,18 @@ func TestBrowserGeneration(t *testing.T) {
 					b.SetNodeModulePath(path)
 				}
 			}}
+			if takumi {
+				c.Driver = ogimage.TakumiDriver{BinaryPath: os.Getenv("TAKUMI_BINARY")}
+				c.ConfigureScreenshot = func(s *ogimage.Screenshot) { s.Scale = 1.5 }
+			}
 		})},
 		Routes: laravel.Routes{Web: func(r *routing.Router, _ *config.Config) {
 			r.Get("/page", func(*web.Request) *web.Response {
-				return web.HTML(`<html><head><link rel="stylesheet" href="/card.css"></head><body>Hidden from the screenshot<template data-og-image>` + card + `</template></body></html>`)
+				head := `<link rel="stylesheet" href="/card.css">`
+				if takumi {
+					head = `<style>main{width:100%;height:100%;background:#126e42}</style>`
+				}
+				return web.HTML(`<html><head>` + head + `</head><body>Hidden from the screenshot<template data-og-image>` + card + `</template></body></html>`)
 			})
 			r.Get("/card.css", func(*web.Request) *web.Response {
 				return web.Text(`main{width:100%;height:100%;background:#126e42}`).WithHeader("Content-Type", "text/css")

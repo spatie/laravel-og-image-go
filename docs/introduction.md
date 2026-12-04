@@ -17,7 +17,7 @@ Here's a quick example using a regular HTML template:
 
 The `<template>` tag is natively invisible in browsers. The package middleware injects the `og:image`, `twitter:image`, and `twitter:card` meta tags into your page's `<head>`. The screenshot is taken at 1200×630 pixels with a device scale factor of 2, producing a 2400×1260 image.
 
-Because the OG image template lives on the actual page, it inherits your page's existing CSS, fonts, and assets. No separate CSS configuration needed.
+Because the OG image template lives on the actual page, the browser drivers inherit your page's existing CSS, fonts, and assets. No separate CSS configuration needed. The optional [Takumi driver](advanced-usage/using-takumi.md) renders without Chrome, but requires inline or explicitly supplied local assets and supports only part of CSS, without JavaScript.
 
 The inline-template approach is inspired by [OG Kit](https://ogkit.dev) by [Peter Suhm](https://x.com/petersuhm). If you don't want to self-host screenshot generation, OG Kit is a hosted alternative.
 
