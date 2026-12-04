@@ -2,6 +2,10 @@
 
 All notable changes will be documented here.
 
+## v0.1.3
+
+- Require Laravel Go v0.2.0 and use its lazy cache locks for image generation.
+
 ## v0.1.2
 
 - Add an optional Takumi CLI driver without changing the default Browsershot driver.

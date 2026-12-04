@@ -243,7 +243,7 @@ func (s *Service) Generate(ctx context.Context, filename string) error {
 	if !ok {
 		return ErrNotFound
 	}
-	return cache.Lock(ctx, "og-image-generate:"+Hash(metadata.URL, Options{}), s.config.LockTimeout).BlockRun(ctx, s.config.LockTimeout, func(ctx context.Context) error {
+	return cache.Lock("og-image-generate:"+Hash(metadata.URL, Options{}), s.config.LockTimeout).BlockRun(ctx, s.config.LockTimeout, func(ctx context.Context) error {
 		exists, err := disk.Exists(ctx, path)
 		if err != nil || exists {
 			return err

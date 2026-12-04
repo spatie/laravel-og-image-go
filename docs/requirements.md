@@ -3,7 +3,7 @@ title: Requirements
 weight: 2
 ---
 
-This package requires Go 1.27+ and Laravel Go `go.laravel.com v0.1.0`.
+This package requires Go 1.27+ and Laravel Go `go.laravel.com v0.2.0` or newer.
 
 The default screenshot driver uses [Browsershot Go](https://github.com/spatie/browsershot-go), which requires Node.js, Puppeteer and Chrome/Chromium on the server. See its requirements and installation instructions for supported versions and browser configuration.
 
